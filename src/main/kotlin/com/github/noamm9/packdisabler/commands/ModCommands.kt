@@ -25,10 +25,9 @@ object ModCommands {
         "/@MODID@ glint list" to "List glint overrides.",
         "/@MODID@ armorcolor set <#RRGGBB>" to "Set the color of dyeable armor, e.g. #FF6600.",
         "/@MODID@ armorcolor remove" to "Restore the original armor color.",
-        "/@MODID@ armorcolor list" to "List armor dye overrides.",
-        "/@MODID@ skull set <texture>" to "Set head texture (hash, url or base64).",
-        "/@MODID@ skull remove" to "Restore the original head texture.",
-        "/@MODID@ skull list" to "List head texture overrides.",
+        "/@MODID@ skull set player <name>" to "Give a head a player's skin.",
+        "/@MODID@ skull set texture <value>" to "Give a head a skin from minecraft-heads.com.",
+        "/@MODID@ skull remove" to "Restore the original head skin.",
     )
 
     fun printFirstUseMessage() {

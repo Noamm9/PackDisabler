@@ -1,8 +1,12 @@
 package com.github.noamm9.packdisabler
 
 import com.github.noamm9.packdisabler.mixin.ICustomData
+import com.google.common.collect.ImmutableMultimap
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonElement
+import com.mojang.authlib.GameProfile
+import com.mojang.authlib.properties.Property
+import com.mojang.authlib.properties.PropertyMap
 import com.mojang.serialization.JsonOps
 import net.minecraft.client.Minecraft
 import net.minecraft.core.component.DataComponentPatch
@@ -12,6 +16,8 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.RegistryOps
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
+import net.minecraft.world.item.component.ResolvableProfile
+import java.util.*
 import kotlin.jvm.optionals.getOrNull
 
 object Utils {
@@ -40,6 +46,12 @@ object Utils {
         val ops = RegistryOps.create<JsonElement>(JsonOps.INSTANCE, Minecraft.getInstance().connection?.registryAccess() !!)
         val jsonElement = DataComponentPatch.CODEC.encodeStart(ops, componentsPatch).result().get()
         return gson.toJson(jsonElement)
+    }
+
+    val createProfile = fun(sbid: String, texture: String) = run {
+        val properties = PropertyMap(ImmutableMultimap.of("textures", Property("textures", texture)))
+        val profile = GameProfile(UUID.nameUUIDFromBytes("@MODID@:$sbid".toByteArray()), PackDisabler::class.simpleName, properties)
+        ResolvableProfile.createResolved(profile)
     }
 
     private val prefix = Component.empty().apply {
