@@ -20,6 +20,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.item.component.ResolvableProfile
 import org.slf4j.LoggerFactory
 import java.util.*
+import kotlin.io.encoding.Base64
 
 @Entrypoint(Entrypoint.CLIENT)
 class PackDisabler: ClientModInitializer {
@@ -36,6 +37,17 @@ class PackDisabler: ClientModInitializer {
                     item.components()[DataComponents.ITEM_MODEL]?.let { put(id, it) }
                 }
             }
+        }
+
+        private val customSkullProfiles = HashMap<String, ResolvableProfile>()
+        fun customSkullProfile(hash: String) = customSkullProfiles.getOrPut(hash) {
+            createProfile(hash, Base64.encode("""{"textures":{"SKIN":{"url":"http://textures.minecraft.net/texture/$hash"}}}""".toByteArray()))
+        }
+
+        private fun createProfile(sbid: String, texture: String): ResolvableProfile {
+            val properties = PropertyMap(ImmutableMultimap.of("textures", Property("textures", texture)))
+            val profile = GameProfile(UUID.nameUUIDFromBytes("@MODID@:$sbid".toByteArray()), PackDisabler::class.simpleName, properties)
+            return ResolvableProfile.createResolved(profile)
         }
     }
 
@@ -67,11 +79,5 @@ class PackDisabler: ClientModInitializer {
 
             logger.info("Finished loading ${idToLocation.size} items")
         }
-    }
-
-    private fun createProfile(sbid: String, texture: String): ResolvableProfile {
-        val properties = PropertyMap(ImmutableMultimap.of("textures", Property("textures", texture)))
-        val profile = GameProfile(UUID.nameUUIDFromBytes("@MODID@:$sbid".toByteArray()), this::class.simpleName, properties)
-        return ResolvableProfile.createResolved(profile)
     }
 }

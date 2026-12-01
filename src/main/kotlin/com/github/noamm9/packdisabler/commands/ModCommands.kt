@@ -26,6 +26,9 @@ object ModCommands {
         "/@MODID@ armorcolor set <#RRGGBB>" to "Set the color of dyeable armor, e.g. #FF6600.",
         "/@MODID@ armorcolor remove" to "Restore the original armor color.",
         "/@MODID@ armorcolor list" to "List armor dye overrides.",
+        "/@MODID@ skull set <texture>" to "Set head texture (hash, url or base64).",
+        "/@MODID@ skull remove" to "Restore the original head texture.",
+        "/@MODID@ skull list" to "List head texture overrides.",
     )
 
     fun printFirstUseMessage() {
@@ -63,6 +66,7 @@ object ModCommands {
             then(GlintCommand.build())
             then(ReplaceCommand.build())
             then(ArmorColorCommand.build())
+            then(SkullCommand.build())
         })
     }
 }
