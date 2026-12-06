@@ -24,9 +24,10 @@ class PackDisabler: ClientModInitializer {
         val logger = LoggerFactory.getLogger(PackDisabler::class.java)
 
         val idToSkullProfile = HashMap<String, ResolvableProfile>()
+        val idToHypixelModel = HashMap<String, Identifier>()
         var idToLocation = HashMap<String, Identifier>()
 
-        val vanillaItemModels by lazy(LazyThreadSafetyMode.NONE) {
+        val vanillaItemModels by lazy {
             buildMap {
                 BuiltInRegistries.ITEM.forEach { item ->
                     val id = BuiltInRegistries.ITEM.getKey(item).toString()
@@ -58,9 +59,11 @@ class PackDisabler: ClientModInitializer {
                 val item = element.jsonObject
                 val model = item["model"]?.jsonPrimitive?.content ?: continue
                 val texture = item["texture"]?.jsonPrimitive?.content
+                val hypixelModel = item["hypixelModel"]?.jsonPrimitive?.content
 
                 idToLocation[sbid] = Identifier.parse(model)
                 if (! texture.isNullOrEmpty()) idToSkullProfile[sbid] = createProfile(sbid, texture)
+                if (! hypixelModel.isNullOrEmpty()) idToHypixelModel[sbid] = Identifier.parse(hypixelModel)
             }
 
             logger.info("Finished loading ${idToLocation.size} items")
