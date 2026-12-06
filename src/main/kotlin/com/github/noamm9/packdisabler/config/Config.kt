@@ -23,6 +23,7 @@ object Config {
     val replacementGlints by MapSetting("replacementGlints")
     val armorColors by MapSetting("armorColors")
     val skullTextures by MapSetting("skullTextures")
+    val uuidItems by MapSetting("uuidItems")
 
     fun get(key: String): String? = config.getProperty(key)
     fun set(key: String, value: String) = config.setProperty(key, value).let { save() }

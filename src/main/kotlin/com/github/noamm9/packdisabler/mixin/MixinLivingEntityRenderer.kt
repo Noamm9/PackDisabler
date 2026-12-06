@@ -1,6 +1,6 @@
 package com.github.noamm9.packdisabler.mixin
 
-import com.github.noamm9.packdisabler.commands.impl.SkullCommand
+import com.github.noamm9.packdisabler.config.managers.SM
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
 import net.minecraft.client.renderer.entity.LivingEntityRenderer
@@ -20,6 +20,6 @@ abstract class MixinLivingEntityRenderer {
         )]
     )
     private fun replaceWornHeadProfile(instance: ItemStack, dataComponentType: DataComponentType<*>, original: Operation<ResolvableProfile?>): Any? {
-        return SkullCommand.customSkullProfile(instance) ?: original.call(instance, dataComponentType)
+        return SM.customSkullProfile(instance) ?: original.call(instance, dataComponentType)
     }
 }
