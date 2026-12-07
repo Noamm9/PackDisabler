@@ -28,10 +28,17 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
             addChild(StringWidget(title, font))
 
             addChild(LinearLayout.horizontal().spacing(4)).apply {
-                addChild(CycleButton.onOffBuilder(Config.newTextColors).create(0, 0, 130, 20, Component.literal("Hypixel Text Colors")) { _, enabled ->
-                    Config.newTextColors = enabled
-                    minecraft.reloadResourcePacks()
-                })
+                addChild(
+                    CycleButton.onOffBuilder(Config.newTextColors).create(0, 0, 130, 20, Component.literal("Hypixel Text Colors")) { _, enabled ->
+                        Config.newTextColors = enabled
+                        minecraft.reloadResourcePacks()
+                    }.apply {
+                        setTooltip(Tooltip.create(Component.literal(
+                            "Toggles the custom formatting colors from the hypixel texture pack"
+                        )))
+                    }
+                )
+
                 addChild(Button.builder(Component.literal("Reload Pack")) { ReloadCommand.run() }.width(80).build())
 
                 addChild(Button.builder(Component.literal("Import")) {
