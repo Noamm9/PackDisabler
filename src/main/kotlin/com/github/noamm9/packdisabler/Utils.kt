@@ -37,18 +37,10 @@ object Utils {
 
     val chat = fun(msg: String) {
         val component = prefix.copy().append(Component.literal(" $msg"))
-        val mc = Minecraft.getInstance()
-
-        //~ if >=26.2 '.gui.chat' -> '.gui.hud.chat'
-        mc.gui.hud.chat.addClientSystemMessage(component)
+        Minecraft.getInstance().gui.hud.chat.addClientSystemMessage(component)
     }
 
-    val setScreen = fun(screen: Screen?) {
-        val mc = Minecraft.getInstance()
-
-        //~ if >=26.2 'mc.setScreen' -> 'mc.gui.setScreen'
-        mc.gui.setScreen(screen)
-    }
+    val setScreen = fun(screen: Screen?) = Minecraft.getInstance().gui.setScreen(screen)
 
     val skyblockStack = fun(sbid: String, uuid: String?): ItemStack {
         val model = PackDisabler.idToLocation[sbid]

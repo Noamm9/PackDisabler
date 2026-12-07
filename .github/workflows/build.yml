@@ -3,7 +3,7 @@ name: Build
 on:
   pull_request:
   push:
-    branches: ["master"]
+    branches: [ "master" ]
 
 permissions:
   contents: read
@@ -41,19 +41,11 @@ jobs:
       - name: Build all versions
         run: ./gradlew build --build-cache --no-daemon
 
-      - name: Upload 26.1.2 JAR
-        uses: actions/upload-artifact@v7.0.1
-        with:
-          name: PackDisabler-26.1.2
-          path: versions/26.1.2/build/libs/*.jar
-          if-no-files-found: error
-          archive: false
-
       - name: Upload 26.2 JAR
         uses: actions/upload-artifact@v7.0.1
         with:
           name: PackDisabler-26.2
-          path: versions/26.2/build/libs/*.jar
+          path: build/libs/*+26.2.jar
           if-no-files-found: error
           archive: false
 
@@ -61,6 +53,6 @@ jobs:
         uses: actions/upload-artifact@v7.0.1
         with:
           name: PackDisabler-26.3
-          path: versions/26.3/build/libs/*.jar
+          path: build/libs/*+26.3.jar
           if-no-files-found: error
           archive: false

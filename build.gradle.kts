@@ -200,3 +200,7 @@ tasks.processResources {
 
     filesMatching("fabric.mod.json") { expand(props) }
 }
+
+tasks.jar {
+    destinationDirectory.set(rootProject.layout.buildDirectory.dir("libs"))
+}
