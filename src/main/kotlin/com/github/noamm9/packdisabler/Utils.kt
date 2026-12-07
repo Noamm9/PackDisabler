@@ -9,12 +9,15 @@ import com.mojang.authlib.properties.Property
 import com.mojang.authlib.properties.PropertyMap
 import com.mojang.serialization.JsonOps
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.screens.Screen
 import net.minecraft.core.component.DataComponentPatch
 import net.minecraft.core.component.DataComponents
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.RegistryOps
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.component.ResolvableProfile
 import java.util.*
@@ -38,6 +41,27 @@ object Utils {
 
         //~ if >=26.2 '.gui.chat' -> '.gui.hud.chat'
         mc.gui.hud.chat.addClientSystemMessage(component)
+    }
+
+    val setScreen = fun(screen: Screen?) {
+        val mc = Minecraft.getInstance()
+
+        //~ if >=26.2 'mc.setScreen' -> 'mc.gui.setScreen'
+        mc.gui.setScreen(screen)
+    }
+
+    val skyblockStack = fun(sbid: String, uuid: String?): ItemStack {
+        val model = PackDisabler.idToLocation[sbid]
+        val item = model?.let(BuiltInRegistries.ITEM::getOptional)?.getOrNull() ?: Items.PAPER
+
+        return ItemStack(item).apply {
+            (PackDisabler.idToHypixelModel[sbid] ?: model)?.let { set(DataComponents.ITEM_MODEL, it) }
+            PackDisabler.idToSkullProfile[sbid]?.let { set(DataComponents.PROFILE, it) }
+            set(DataComponents.CUSTOM_DATA, CustomData.of(CompoundTag().apply {
+                putString("id", sbid)
+                uuid?.let { putString("uuid", it) }
+            }))
+        }
     }
 
     //@formatter:off
