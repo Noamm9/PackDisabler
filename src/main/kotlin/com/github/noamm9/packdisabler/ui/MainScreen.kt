@@ -33,8 +33,19 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
                     minecraft.reloadResourcePacks()
                 })
                 addChild(Button.builder(Component.literal("Reload Pack")) { ReloadCommand.run() }.width(80).build())
-                addChild(Button.builder(Component.literal("Import")) { ImportCommand.run(); updateList() }.width(46).build())
-                addChild(Button.builder(Component.literal("Export")) { ExportCommand.run() }.width(46).build())
+
+                addChild(Button.builder(Component.literal("Import")) {
+                    ImportCommand.run()
+                    updateList()
+                }.width(46).tooltip(Tooltip.create(Component.literal(
+                    "Imports a visual replacements config from clipboard"
+                ))).build())
+
+                addChild(Button.builder(Component.literal("Export")) {
+                    ExportCommand.run()
+                }.width(46).tooltip(Tooltip.create(Component.literal(
+                    "Exports a visual replacements config to clipboard"
+                ))).build())
             }
 
             addChild(LinearLayout.horizontal().spacing(4)).apply {
