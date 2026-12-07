@@ -3,7 +3,7 @@ package com.github.noamm9.packdisabler
 import com.github.noamm9.packdisabler.Utils.createProfile
 import com.github.noamm9.packdisabler.commands.ModCommands
 import com.github.noamm9.packdisabler.config.Config
-import com.github.noamm9.packdisabler.config.managers.WLM
+import com.github.noamm9.packdisabler.controller.ItemController
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
@@ -39,8 +39,8 @@ class PackDisabler: ClientModInitializer {
     }
 
     override fun onInitializeClient() {
-        KeyMappingHelper.registerKeyMapping(WLM.keybind)
-        KeyMappingHelper.registerKeyMapping(WLM.debugKeybind)
+        KeyMappingHelper.registerKeyMapping(ItemController.keybind)
+        KeyMappingHelper.registerKeyMapping(ItemController.debugKeybind)
 
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
             ModCommands.register(dispatcher)

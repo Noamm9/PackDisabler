@@ -3,9 +3,8 @@ package com.github.noamm9.packdisabler.ui
 import com.github.noamm9.packdisabler.PackDisabler
 import com.github.noamm9.packdisabler.Utils.setScreen
 import com.github.noamm9.packdisabler.Utils.skyblockStack
-import com.github.noamm9.packdisabler.commands.impl.*
 import com.github.noamm9.packdisabler.config.Config
-import com.github.noamm9.packdisabler.config.managers.WLM
+import com.github.noamm9.packdisabler.controller.*
 import net.minecraft.client.gui.components.*
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout
 import net.minecraft.client.gui.layouts.LinearLayout
@@ -30,8 +29,7 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
             addChild(LinearLayout.horizontal().spacing(4)).apply {
                 addChild(
                     CycleButton.onOffBuilder(Config.newTextColors).create(0, 0, 130, 20, Component.literal("Hypixel Text Colors")) { _, enabled ->
-                        Config.newTextColors = enabled
-                        minecraft.reloadResourcePacks()
+                        PackController.setTextColors(enabled)
                     }.apply {
                         setTooltip(Tooltip.create(Component.literal(
                             "Toggles the custom formatting colors from the hypixel texture pack"
@@ -39,17 +37,17 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
                     }
                 )
 
-                addChild(Button.builder(Component.literal("Reload Pack")) { ReloadCommand.run() }.width(80).build())
+                addChild(Button.builder(Component.literal("Reload Pack")) { PackController.reload() }.width(80).build())
 
                 addChild(Button.builder(Component.literal("Import")) {
-                    ImportCommand.run()
+                    PackController.import()
                     updateList()
                 }.width(46).tooltip(Tooltip.create(Component.literal(
                     "Imports a visual replacements config from clipboard"
                 ))).build())
 
                 addChild(Button.builder(Component.literal("Export")) {
-                    ExportCommand.run()
+                    PackController.export()
                 }.width(46).tooltip(Tooltip.create(Component.literal(
                     "Exports a visual replacements config to clipboard"
                 ))).build())
@@ -57,7 +55,7 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
 
             addChild(LinearLayout.horizontal().spacing(4)).apply {
                 val held = minecraft.player?.mainHandItem ?: ItemStack.EMPTY
-                val heldId = WLM.id(held)
+                val heldId = ItemController.id(held)
                 addChild(Button.builder(Component.literal("Edit Held Item")) {
                     heldId?.let { setScreen(ItemEditorScreen(this@MainScreen, it, held)) }
                 }.width(100).build()).apply {
@@ -109,16 +107,8 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
         if (uuid == null && sbid !in Config.whitelist && sbid !in Config.replacements && sbid !in Config.replacementGlints) return null
 
         return {
-            if (uuid != null) {
-                Config.armorColors.remove(uuid)
-                Config.skullTextures.remove(uuid)
-                Config.uuidItems.remove(uuid)
-            }
-            else {
-                Config.whitelist.remove(sbid)
-                Config.replacements.remove(sbid)
-                Config.replacementGlints.remove(sbid)
-            }
+            if (uuid != null) UuidItemController.reset(uuid)
+            else ItemController.reset(sbid)
 
             val scroll = list.scrollAmount()
             updateList()

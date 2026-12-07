@@ -4,7 +4,7 @@ import com.github.noamm9.packdisabler.*
 import com.github.noamm9.packdisabler.Utils.customData
 import com.github.noamm9.packdisabler.Utils.skyblockId
 import com.github.noamm9.packdisabler.config.Config
-import com.github.noamm9.packdisabler.config.managers.WLM
+import com.github.noamm9.packdisabler.controller.ItemController
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
 import net.minecraft.client.renderer.item.ItemModelResolver
@@ -23,7 +23,7 @@ abstract class MixinItemModelResolver {
 
     @ModifyVariable(method = ["appendItemLayers"], at = At("HEAD"), argsOnly = true)
     private fun applyReplacementGlint(item: ItemStack): ItemStack {
-        val state = Config.replacementGlints[WLM.id(item)] ?: return item
+        val state = Config.replacementGlints[ItemController.id(item)] ?: return item
 
         return item.copy().apply { set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, state == "on") }
     }
@@ -37,7 +37,7 @@ abstract class MixinItemModelResolver {
     )
     private fun appendItemLayerHook(instance: ItemStack, dataComponentType: DataComponentType<*>, original: Operation<Identifier?>): Any? {
         val currentModel = original.call(instance, dataComponentType) ?: return null
-        val id = WLM.id(instance)
+        val id = ItemController.id(instance)
 
         id?.let(Config.replacements::get)?.let(PackDisabler.vanillaItemModels::get)?.let { return it }
         if (currentModel.namespace != HypixelPackLoader.packId) return currentModel

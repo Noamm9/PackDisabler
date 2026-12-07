@@ -2,7 +2,7 @@ package com.github.noamm9.packdisabler.mixin
 
 import com.github.noamm9.packdisabler.Utils.chat
 import com.github.noamm9.packdisabler.Utils.rawNBT
-import com.github.noamm9.packdisabler.config.managers.WLM
+import com.github.noamm9.packdisabler.controller.ItemController
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.input.KeyEvent
@@ -21,11 +21,11 @@ abstract class MixinAbstractContainerScreen {
     private fun onKeyPressed(event: KeyEvent, cir: CallbackInfoReturnable<Boolean>) {
         val stack = hoveredSlot?.takeIf(Slot::hasItem)?.item ?: return
         when {
-            WLM.debugKeybind.matches(event) -> {
+            ItemController.debugKeybind.matches(event) -> {
                 Minecraft.getInstance().keyboardHandler.clipboard = stack.rawNBT
                 chat("Copied raw item data to clipboard.")
             }
-            WLM.keybind.matches(event) -> WLM.id(stack)?.let(WLM::toggle)
+            ItemController.keybind.matches(event) -> ItemController.id(stack)?.let(ItemController::toggleWhitelist)
             else -> return
         }
         cir.returnValue = true
