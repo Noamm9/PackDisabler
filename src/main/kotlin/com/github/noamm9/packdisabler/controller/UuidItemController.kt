@@ -19,7 +19,10 @@ object UuidItemController {
     private val hexColor = Regex("[0-9a-fA-F]{6}")
 
     fun customSkullProfile(stack: ItemStack): ResolvableProfile? {
-        val skin = stack.uuid?.let(Config.skullTextures::get) ?: return null
+        val skin = stack.uuid?.let(Config.skullTextures::get)
+            ?: ItemController.id(stack)?.let(Config.globalSkullTextures::get)
+            ?: return null
+        
         return customSkullProfiles.getOrPut(skin) {
             if (! textureHash.matches(skin)) ResolvableProfile.createUnresolved(skin)
             else createProfile(skin, Base64.encode("""{"textures":{"SKIN":{"url":"http://textures.minecraft.net/texture/$skin"}}}""".toByteArray()))

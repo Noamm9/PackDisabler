@@ -30,6 +30,9 @@ object ModCommands {
         "/@MODID@ skull set player <name>" to "Give a head a player's skin.",
         "/@MODID@ skull set texture <value>" to "Give a head a skin from minecraft-heads.com.",
         "/@MODID@ skull remove" to "Restore the original head skin.",
+        "/@MODID@ skull global set player <name>" to "Give every head with this SkyBlock ID a player's skin.",
+        "/@MODID@ skull global set texture <value>" to "Give every head with this SkyBlock ID a skin from minecraft-heads.com.",
+        "/@MODID@ skull global remove" to "Restore the original skin of every head with this SkyBlock ID.",
         "/@MODID@ export" to "Copy all replacements to clipboard.",
         "/@MODID@ import" to "Import all replacements from clipboard.",
     )

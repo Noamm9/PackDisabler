@@ -27,6 +27,7 @@ class ItemEditorScreen(
     private val previewArea = SpacerElement(32, 32)
     private val swatch = SpacerElement(20, 20)
     private val uuid = stack.uuid
+    private var globalSkin = uuid == null || (uuid !in Config.skullTextures && sbid in Config.globalSkullTextures)
     private lateinit var layout: HeaderAndFooterLayout
 
     override fun init() {
@@ -41,6 +42,7 @@ class ItemEditorScreen(
             addChild(replacementRow())
             addChild(glintRow())
             addChild(armorColorRow())
+            addChild(skullScopeRow())
             addChild(skullRow())
             addChild(skullLink()) { it.alignHorizontallyLeft() }
         }
@@ -118,9 +120,20 @@ class ItemEditorScreen(
         }
     }
 
+    private fun skullScopeRow() = CycleButton.builder(
+        { global: Boolean -> Component.literal(if (global) "Every $sbid" else "This Item") },
+        globalSkin
+    ).withValues(listOf(false, true)).create(0, 0, 310, 20, Component.literal("Head Skin For")) { _, global ->
+        globalSkin = global
+        rebuildWidgets()
+    }.apply {
+        setTooltip(Tooltip.create(Component.literal("A skin set on this item takes priority over the skin set for every $sbid")))
+        blockedBy(if (uuid == null) "Hold this item and click Edit Held Item to give only it a custom skin" else UuidItemController.skullBlocker(sbid, preview))
+    }
+
     private fun skullRow() = LinearLayout.horizontal().spacing(4).apply {
-        val blocked = if (uuid == null) "Hold this item and click Edit Held Item to give it a custom skin"
-        else UuidItemController.skullBlocker(sbid, preview)
+        val blocked = UuidItemController.skullBlocker(sbid, preview)
+        val current = if (globalSkin) Config.globalSkullTextures[sbid] else uuid?.let(Config.skullTextures::get)
 
         val howTo = Tooltip.create(Component.literal("Type a player name, or paste the \"Value\" from a head's page on minecraft-heads.com (under the \"For Developers\" title), then click Set Skin"))
 
@@ -128,13 +141,12 @@ class ItemEditorScreen(
             @Suppress("UsePropertyAccessSyntax") setMaxLength(1024)
             setHint(Component.literal("Player name or texture"))
             setTooltip(howTo)
-            value = uuid?.let(Config.skullTextures::get).orEmpty()
+            value = current.orEmpty()
             blockedBy(blocked)
         }
 
         val set = Button.builder(Component.literal("Set Skin")) {
-            val target = uuid ?: return@builder
-            if (! UuidItemController.setSkin(target, sbid, input.value)) return@builder
+            if (! setSkin(input.value)) return@builder
             rebuildWidgets()
         }.width(72).tooltip(howTo).build()
 
@@ -150,12 +162,22 @@ class ItemEditorScreen(
             blockedBy(blocked)
         }
         addChild(Button.builder(Component.literal("Reset")) {
-            uuid?.let(UuidItemController::resetSkin)
+            resetSkin()
             rebuildWidgets()
         }.width(76).build()).apply {
-            active = uuid != null && uuid in Config.skullTextures
+            active = current != null
             blockedBy(blocked)
         }
+    }
+
+    private fun setSkin(input: String): Boolean {
+        if (globalSkin) return ItemController.setSkin(sbid, input)
+        return UuidItemController.setSkin(uuid ?: return false, sbid, input)
+    }
+
+    private fun resetSkin() {
+        if (globalSkin) ItemController.clearSkin(sbid)
+        else uuid?.let(UuidItemController::resetSkin)
     }
 
     private fun skullLink() = Component.literal("Browse heads on minecraft-heads.com").withStyle(ChatFormatting.AQUA).let {

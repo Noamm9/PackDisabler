@@ -87,7 +87,7 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
     private fun updateList() {
         val query = search.value.trim()
         val ids = run {
-            if (query.isEmpty()) (Config.whitelist + Config.replacements.keys + Config.replacementGlints.keys).distinct()
+            if (query.isEmpty()) (Config.whitelist + Config.replacements.keys + Config.replacementGlints.keys + Config.globalSkullTextures.keys).distinct()
             else PackDisabler.idToLocation.keys.filter { it.contains(query, ignoreCase = true) }
         }
 
@@ -104,7 +104,7 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
     }
 
     private fun remover(sbid: String, uuid: String?): (() -> Unit)? {
-        if (uuid == null && sbid !in Config.whitelist && sbid !in Config.replacements && sbid !in Config.replacementGlints) return null
+        if (uuid == null && sbid !in Config.whitelist && sbid !in Config.replacements && sbid !in Config.replacementGlints && sbid !in Config.globalSkullTextures) return null
 
         return {
             if (uuid != null) UuidItemController.reset(uuid)
@@ -128,5 +128,6 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
         if (sbid in Config.whitelist) append(" §aWhitelisted")
         Config.replacements[sbid]?.let { append(" §6→ ${it.removePrefix("minecraft:")}") }
         Config.replacementGlints[sbid]?.let { append(" §dGlint: $it") }
+        if (sbid in Config.globalSkullTextures) append(" §eGlobal skin")
     }
 }

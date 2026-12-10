@@ -60,6 +60,15 @@ object ItemController {
         return true
     }
 
+    fun setSkin(sbid: String, input: String): Boolean {
+        Config.globalSkullTextures[sbid] = UuidItemController.parseSkin(input.trim()) ?: return false
+        return true
+    }
+
+    fun clearSkin(sbid: String) {
+        Config.globalSkullTextures.remove(sbid)
+    }
+
     fun effectiveStack(sbid: String, stack: ItemStack): ItemStack = Config.replacements[sbid]?.let {
         BuiltInRegistries.ITEM.getValue(Identifier.parse(it)).defaultInstance
     } ?: stack
@@ -67,5 +76,6 @@ object ItemController {
     fun reset(sbid: String) {
         Config.whitelist.remove(sbid)
         clearReplacement(sbid)
+        clearSkin(sbid)
     }
 }
