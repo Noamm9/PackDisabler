@@ -26926,6 +26926,19 @@
   "STARRED_ADAPTIVE_LEGGINGS": {
     "model": "minecraft:leather_leggings"
   },
+  "STARRED_ANNIHILATION_CLOAK": {
+    "model": "minecraft:player_head",
+    "texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MTk3MTk2NCwKICAicHJvZmlsZUlkIiA6ICIxYjQwYzcxMGZjMTY0NmQ2OTIxOTVmYzY3YzZlMTE0ZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJ3c3pvbHNvbiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zNDQ5MjhkMTE0NDE2NTU1ODgyYTM2YjJiYTlkNGIyOTVjMWQxNmM4MmJjYTk0NWQzYzgxM2UzYWFhOTRhYjNlIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+    "hypixelModel": "hypixel_skyblock:item/slayer/blaze/equipment/annihilation_cloak"
+  },
+  "STARRED_ATOMSPLIT_KATANA": {
+    "model": "minecraft:diamond_sword",
+    "hypixelModel": "hypixel_skyblock:item/slayer/enderman/weapons/katanas/atomsplit_katana"
+  },
+  "STARRED_AXE_OF_THE_SHREDDED": {
+    "model": "minecraft:diamond_sword",
+    "hypixelModel": "hypixel_skyblock:item/slayer/zombie/weapons/halberd_of_the_shredded"
+  },
   "STARRED_BAT_WAND": {
     "model": "minecraft:allium",
     "hypixelModel": "hypixel_skyblock:item/island_relevant/dungeons/spirit_sceptre_fragged"
@@ -26959,6 +26972,14 @@
     "model": "minecraft:diamond_hoe",
     "hypixelModel": "hypixel_skyblock:item/island_relevant/winter/weapons/glacial_scythe"
   },
+  "STARRED_HEARTFIRE_DAGGER": {
+    "model": "minecraft:stone_sword",
+    "hypixelModel": "hypixel_skyblock:item/slayer/blaze/swords/pyrochaos_dagger"
+  },
+  "STARRED_HEARTMAW_DAGGER": {
+    "model": "minecraft:iron_sword",
+    "hypixelModel": "hypixel_skyblock:item/slayer/blaze/swords/deathripper_dagger"
+  },
   "STARRED_ICE_SPRAY_WAND": {
     "model": "minecraft:stick",
     "hypixelModel": "hypixel_skyblock:item/island_relevant/winter/weapons/ice_spray_wand"
@@ -26978,6 +26999,14 @@
   "STARRED_MIDAS_SWORD": {
     "model": "minecraft:golden_sword",
     "hypixelModel": "hypixel_skyblock:item/uncategorized/midas_sword_fragged"
+  },
+  "STARRED_MOSQUITO_BOW": {
+    "model": "minecraft:bow",
+    "hypixelModel": "hypixel_skyblock:item/slayer/spider/weapons/mosquito_shortbow"
+  },
+  "STARRED_POOCH_SWORD": {
+    "model": "minecraft:golden_sword",
+    "hypixelModel": "hypixel_skyblock:item/slayer/wolf/weapons/pooch_sword"
   },
   "STARRED_SHADOW_ASSASSIN_BOOTS": {
     "model": "minecraft:leather_boots"
@@ -27009,9 +27038,22 @@
     "model": "minecraft:player_head",
     "texture": "eyJ0aW1lc3RhbXAiOjE1MDUyMjI5OTg3MzQsInByb2ZpbGVJZCI6IjBiZTU2MmUxNzIyODQ3YmQ5MDY3MWYxNzNjNjA5NmNhIiwicHJvZmlsZU5hbWUiOiJ4Y29vbHgzIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsibWV0YWRhdGEiOnsibW9kZWwiOiJzbGltIn0sInVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWJiZTcyMWQ3YWQ4YWI5NjVmMDhjYmVjMGI4MzRmNzc5YjUxOTdmNzlkYTRhZWEzZDEzZDI1M2VjZTlkZWMyIn19fQ=="
   },
+  "STARRED_STING": {
+    "model": "minecraft:iron_sword",
+    "hypixelModel": "hypixel_skyblock:item/slayer/spider/weapons/sting"
+  },
   "STARRED_STONE_BLADE": {
     "model": "minecraft:stone_sword",
     "hypixelModel": "hypixel_skyblock:item/uncategorized/adaptive_blade_fragged"
+  },
+  "STARRED_TERMINATOR": {
+    "model": "minecraft:bow",
+    "hypixelModel": "hypixel_skyblock:item/slayer/enderman/weapons/terminator"
+  },
+  "STARRED_THE_PRIMORDIAL": {
+    "model": "minecraft:player_head",
+    "texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODkzMDcyODU0NywKICAicHJvZmlsZUlkIiA6ICI5OWY1MzhjMDhlN2E0NTg3YmU4MGJjNGVmNzU0ZmQyMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTb2xvV1MyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2JkYzEyYjhkZjJhMDlmMDkwZDNiZjU3ODAwNWQyN2RhMGNlZGRiZWU0NzkwNDkwZTExZDE0NDkxYTM5MzIxMSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+    "hypixelModel": "hypixel_skyblock:item/slayer/spider/accessories/the_primordial"
   },
   "STARRED_THORNS_BOOTS": {
     "model": "minecraft:leather_boots"
