@@ -66,7 +66,7 @@ object Utils {
 
     val createProfile = fun(sbid: String, texture: String) = run {
         val properties = PropertyMap(ImmutableMultimap.of("textures", Property("textures", texture)))
-        val profile = GameProfile(UUID.nameUUIDFromBytes("@MODID@:$sbid".toByteArray()), PackDisabler::class.simpleName, properties)
+        val profile = GameProfile(UUID.nameUUIDFromBytes("@MODID@:$sbid".toByteArray()), PackDisabler::class.simpleName !!, properties)
         ResolvableProfile.createResolved(profile)
     }
 
