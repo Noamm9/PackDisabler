@@ -38,7 +38,8 @@ class ColorPickerWidget(
         rgb = initial
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    //~ if >=26.4 '(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float)' -> '(graphics: GuiGraphicsExtractor)'
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         for (i in 0 until SIZE) graphics.fillGradient(x + i, y, x + i + 1, y + SIZE, Color.HSBtoRGB(hue, i / (SIZE - 1f), 1f), 0xFF000000.toInt())
         for (i in 0 until SIZE) graphics.fill(barX, y + i, barX + BAR, y + i + 1, Color.HSBtoRGB(i / SIZE.toFloat(), 1f, 1f))
 

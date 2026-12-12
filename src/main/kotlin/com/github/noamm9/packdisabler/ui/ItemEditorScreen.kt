@@ -55,8 +55,10 @@ class ItemEditorScreen(
 
     override fun onClose() = setScreen(parent)
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick)
+    //~ if >=26.4 '(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float)' -> '(graphics: GuiGraphicsExtractor)'
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        //~ if >=26.4 '(graphics, mouseX, mouseY, partialTick)' -> '(graphics)'
+        super.extractRenderState(graphics)
 
         graphics.pose().pushMatrix()
         graphics.pose().translate(previewArea.x.toFloat(), previewArea.y.toFloat())

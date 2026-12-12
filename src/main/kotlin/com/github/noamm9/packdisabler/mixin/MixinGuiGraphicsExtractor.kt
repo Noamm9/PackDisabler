@@ -9,7 +9,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable
 
 @Mixin(GuiGraphicsExtractor::class)
 abstract class MixinGuiGraphicsExtractor {
-    @ModifyVariable(method = ["tooltip"], at = At("HEAD"), argsOnly = true)
+    //~ if >=26.4 'at = At("HEAD")' -> 'at = [At("HEAD")]'
+    @ModifyVariable(method = ["tooltip"], at = [At("HEAD")], argsOnly = true)
     private fun onRenderTooltip(style: Identifier?): Identifier? {
         return if (style?.namespace == HypixelPackLoader.packId) null else style
     }
