@@ -8,7 +8,8 @@ import com.mojang.brigadier.Command
 import com.mojang.brigadier.arguments.StringArgumentType
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.minecraft.client.Minecraft
-import net.minecraft.commands.SharedSuggestionProvider
+//~ if >=26.4 'commands.SharedSuggestionProvider' -> 'commands.suggestions.SuggestionContext'
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.world.item.ItemStack
 
 object SkullCommand {
@@ -24,7 +25,8 @@ object SkullCommand {
     private fun setCommand(global: Boolean) = ClientCommands.literal("set").apply {
         then(ClientCommands.literal("player").then(ClientCommands.argument("Player Name", StringArgumentType.word()).apply {
             suggests { _, builder ->
-                SharedSuggestionProvider.suggest(
+                //~ if >=26.4 'SharedSuggestionProvider' -> 'SuggestionContext'
+                SuggestionContext.suggest(
                     Minecraft.getInstance().connection?.onlinePlayers?.filter { it.profile.id().version() == 4 }?.map { it.profile.name }.orEmpty(),
                     builder
                 )

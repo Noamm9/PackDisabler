@@ -34,13 +34,15 @@ class ItemList(mc: Minecraft): ContainerObjectSelectionList<ItemList.Entry>(mc, 
 
         override fun narratables() = listOfNotNull(removeButton)
 
-        override fun extractContent(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, hovered: Boolean, partialTick: Float) {
+        //~ if >=26.4 '(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, hovered: Boolean, partialTick: Float)' -> '(graphics: GuiGraphicsExtractor, hovered: Boolean)'
+        override fun extractContent(graphics: GuiGraphicsExtractor, hovered: Boolean) {
             graphics.item(stack, contentX, contentYMiddle - 8)
             graphics.text(Minecraft.getInstance().font, label, contentX + 22, contentYMiddle - 4, - 1)
 
             removeButton?.apply {
                 setPosition(contentRight - width, contentYMiddle - height / 2)
-                extractRenderState(graphics, mouseX, mouseY, partialTick)
+                //~ if >=26.4 '(graphics, mouseX, mouseY, partialTick)' -> '(graphics)'
+                extractRenderState(graphics)
             }
         }
 

@@ -13,10 +13,12 @@ import java.util.function.*
 abstract class MixinMinecraft {
     @ModifyArg(
         method = ["<init>"],
-        at = At(
+        //~ if >=26.4 'at = At(' -> 'at = [At('
+        at = [At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/packs/repository/PackRepository;<init>([Lnet/minecraft/server/packs/repository/RepositorySource;)V"
-        ),
+        //~ if >=26.4 '),' -> ')],'
+        )],
         index = 0
     )
     private fun addHypixelPackSource(repositorySources: Array<RepositorySource>): Array<RepositorySource> {

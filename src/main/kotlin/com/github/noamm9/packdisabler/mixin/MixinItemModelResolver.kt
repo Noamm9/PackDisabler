@@ -21,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable
 abstract class MixinItemModelResolver {
     private val `packdisabler$arrow` by lazy(LazyThreadSafetyMode.NONE) { Items.ARROW.components()[DataComponents.ITEM_MODEL] }
 
-    @ModifyVariable(method = ["appendItemLayers"], at = At("HEAD"), argsOnly = true)
+    //~ if >=26.4 'at = At("HEAD")' -> 'at = [At("HEAD")]'
+    @ModifyVariable(method = ["appendItemLayers"], at = [At("HEAD")], argsOnly = true)
     private fun applyReplacementGlint(item: ItemStack): ItemStack {
         val state = Config.replacementGlints[ItemController.id(item)] ?: return item
 

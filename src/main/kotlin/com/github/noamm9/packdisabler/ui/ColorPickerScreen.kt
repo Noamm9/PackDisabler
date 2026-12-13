@@ -49,8 +49,10 @@ class ColorPickerScreen(
 
     override fun onClose() = setScreen(parent)
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick)
+    //~ if >=26.4 '(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float)' -> '(graphics: GuiGraphicsExtractor)'
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        //~ if >=26.4 '(graphics, mouseX, mouseY, partialTick)' -> '(graphics)'
+        super.extractRenderState(graphics)
 
         graphics.fill(swatch.x, swatch.y, swatch.x + swatch.width, swatch.y + swatch.height, 0xFF000000.toInt())
         graphics.fill(swatch.x + 1, swatch.y + 1, swatch.x + swatch.width - 1, swatch.y + swatch.height - 1, ARGB.opaque(picker.rgb))
