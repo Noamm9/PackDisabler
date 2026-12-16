@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "com.github.noamm9.packdisabler.mixin",
+  "plugin": "com.github.noamm9.packdisabler.PackDisablerMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "injectors": {
     "defaultRequire": 1

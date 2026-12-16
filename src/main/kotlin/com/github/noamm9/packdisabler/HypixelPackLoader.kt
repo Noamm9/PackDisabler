@@ -3,7 +3,7 @@ package com.github.noamm9.packdisabler
 import kotlinx.coroutines.*
 import kotlinx.coroutines.future.await
 import kotlinx.serialization.json.*
-import net.fabricmc.loader.api.*
+import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
 import net.minecraft.server.packs.*
@@ -22,11 +22,8 @@ import kotlin.io.path.*
 /**
  * @see com.github.noamm9.packdisabler.mixin.MixinMinecraft
  */
-class HypixelPackLoader: LanguageAdapter {
-    companion object {
-        lateinit var INSTANCE: HypixelPackLoader
-        const val packId = "hypixel_skyblock"
-    }
+object HypixelPackLoader {
+    const val packId = "hypixel_skyblock"
 
     private val httpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build()
     private val packDir = FabricLoader.getInstance().configDir.resolve("@MODID@").also(Files::createDirectories)
@@ -54,11 +51,6 @@ class HypixelPackLoader: LanguageAdapter {
         PackDisabler.logger.info("Using Hypixel pack ${path.name}")
         activePath = path
         path
-    }
-
-    init {
-        INSTANCE = this
-        initialPack.start()
     }
 
     fun updatePack(url: String, hash: String) {
@@ -164,6 +156,4 @@ class HypixelPackLoader: LanguageAdapter {
             check(statusCode() in 200 .. 299) { "Returned status ${statusCode()}" }
         }
     }
-
-    override fun <T> create(mod: ModContainer?, value: String?, type: Class<T?>?) = error("Not implemented")
 }

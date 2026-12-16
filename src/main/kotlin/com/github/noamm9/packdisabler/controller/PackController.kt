@@ -16,7 +16,7 @@ object PackController {
 
     fun reload() {
         chat("§7Reloading the Hypixel texture pack...§r")
-        HypixelPackLoader.INSTANCE.reload(null) { success ->
+        HypixelPackLoader.reload(null) { success ->
             chat(if (success) "§aHypixel texture pack reloaded.§r" else "§cFailed to reload the Hypixel texture pack. Check the log for details.§r")
         }
     }
