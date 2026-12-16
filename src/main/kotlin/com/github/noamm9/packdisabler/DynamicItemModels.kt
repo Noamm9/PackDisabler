@@ -22,12 +22,14 @@ object DynamicItemModels {
         "FIREDUST_DAGGER" to (1 to goldenSword),
         "BURSTFIRE_DAGGER" to (1 to goldenSword),
         "HEARTFIRE_DAGGER" to (1 to goldenSword),
+        "STARRED_HEARTFIRE_DAGGER" to (1 to goldenSword),
         "MAWDUST_DAGGER" to (3 to diamondSword),
         "BURSTMAW_DAGGER" to (3 to diamondSword),
         "HEARTMAW_DAGGER" to (3 to diamondSword),
+        "STARRED_HEARTMAW_DAGGER" to (3 to diamondSword),
     )
 
-    private val katanas = setOf("VOIDEDGE_KATANA", "VORPAL_KATANA", "ATOMSPLIT_KATANA")
+    private val katanas = setOf("VOIDEDGE_KATANA", "VORPAL_KATANA", "ATOMSPLIT_KATANA", "STARRED_ATOMSPLIT_KATANA")
     private val fungiCutters = setOf("FUNGI_CUTTER", "FUNGI_CUTTER_2", "FUNGI_CUTTER_3")
 
     fun resolve(
