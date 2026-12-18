@@ -25,6 +25,10 @@
     "fabric-api": "*",
     "fabric-language-kotlin": "*"
   },
+  "breaks": {
+    "adm": "*",
+    "engineerclient": "*"
+  },
   "custom": {
     "modmenu": {
       "links": {
