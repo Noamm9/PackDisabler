@@ -180,7 +180,7 @@ tasks.processResources {
         put("id", mod.id)
         put("name", mod.name)
         put("version", mod.version)
-        put("mcdep", mcVersion)
+        put("mcdep", if (mcVersion == "26.4") "~26.4" else mcVersion)
         put("description", mod.description)
         put("source", mod.source)
         put("issues", mod.issues)
