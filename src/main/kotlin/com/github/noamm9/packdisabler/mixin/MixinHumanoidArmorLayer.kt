@@ -1,7 +1,6 @@
 package com.github.noamm9.packdisabler.mixin
 
-import com.github.noamm9.packdisabler.config.Config
-import com.github.noamm9.packdisabler.controller.ItemController
+import com.github.noamm9.packdisabler.controller.UuidItemController
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer
@@ -25,7 +24,7 @@ abstract class MixinHumanoidArmorLayer {
     )
     private fun replaceArmorAsset(instance: ItemStack, dataComponentType: DataComponentType<*>, original: Operation<Equippable?>): Any? {
         val currentEquippable = original.call(instance, dataComponentType)
-        val replacement = Config.replacements[ItemController.id(instance)] ?: return currentEquippable
+        val replacement = UuidItemController.replacement(instance) ?: return currentEquippable
         val equippable = BuiltInRegistries.ITEM.getValue(Identifier.parse(replacement)).components()[DataComponents.EQUIPPABLE]
         return if (equippable?.assetId()?.isPresent != true) currentEquippable else equippable
     }

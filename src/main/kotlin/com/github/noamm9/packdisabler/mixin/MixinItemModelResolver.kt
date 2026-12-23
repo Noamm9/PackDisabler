@@ -5,6 +5,7 @@ import com.github.noamm9.packdisabler.Utils.customData
 import com.github.noamm9.packdisabler.Utils.skyblockId
 import com.github.noamm9.packdisabler.config.Config
 import com.github.noamm9.packdisabler.controller.ItemController
+import com.github.noamm9.packdisabler.controller.UuidItemController
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
 import net.minecraft.client.renderer.item.ItemModelResolver
@@ -40,7 +41,7 @@ abstract class MixinItemModelResolver {
         val currentModel = original.call(instance, dataComponentType) ?: return null
         val id = ItemController.id(instance)
 
-        id?.let(Config.replacements::get)?.let(PackDisabler.vanillaItemModels::get)?.let { return it }
+        UuidItemController.replacement(instance)?.let(PackDisabler.vanillaItemModels::get)?.let { return it }
         if (currentModel.namespace != HypixelPackLoader.packId) return currentModel
         if (id in Config.whitelist) return currentModel
 

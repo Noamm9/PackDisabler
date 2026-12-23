@@ -39,11 +39,14 @@ object ItemController {
         if (enabled) Config.whitelist.add(sbid) else Config.whitelist.remove(sbid)
     }
 
-    fun setReplacement(sbid: String, vanillaId: String): Boolean {
+    fun parseReplacement(vanillaId: String): String? {
         val replacement = "minecraft:${vanillaId.lowercase().removePrefix("minecraft:")}"
-        if (replacement !in PackDisabler.vanillaItemModels) return false
+        if (replacement !in PackDisabler.vanillaItemModels) return null
+        return replacement
+    }
 
-        Config.replacements[sbid] = replacement
+    fun setReplacement(sbid: String, vanillaId: String): Boolean {
+        Config.replacements[sbid] = parseReplacement(vanillaId) ?: return false
         return true
     }
 
@@ -69,7 +72,7 @@ object ItemController {
         Config.globalSkullTextures.remove(sbid)
     }
 
-    fun effectiveStack(sbid: String, stack: ItemStack): ItemStack = Config.replacements[sbid]?.let {
+    fun effectiveStack(stack: ItemStack): ItemStack = UuidItemController.replacement(stack)?.let {
         BuiltInRegistries.ITEM.getValue(Identifier.parse(it)).defaultInstance
     } ?: stack
 

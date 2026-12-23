@@ -91,7 +91,7 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
             else PackDisabler.idToLocation.keys.filter { it.contains(query, ignoreCase = true) }
         }
 
-        val uuids = (Config.armorColors.keys + Config.skullTextures.keys).distinct()
+        val uuids = (Config.uuidReplacements.keys + Config.armorColors.keys + Config.skullTextures.keys).distinct()
             .mapNotNull { uuid -> Config.uuidItems[uuid]?.let { it to uuid } }
             .filter { (sbid, _) -> sbid.contains(query, ignoreCase = true) }
 
@@ -120,6 +120,7 @@ class MainScreen: Screen(Component.literal("PackDisabler")) {
         append(sbid)
 
         if (uuid != null) {
+            Config.uuidReplacements[uuid]?.let { append(" §6→ ${it.removePrefix("minecraft:")}") }
             Config.armorColors[uuid]?.let { append(" §bColor: #$it") }
             if (uuid in Config.skullTextures) append(" §eCustom skin")
             return@buildString

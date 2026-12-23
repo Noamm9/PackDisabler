@@ -29,6 +29,9 @@ object UuidItemController {
         }
     }
 
+    fun replacement(stack: ItemStack): String? = stack.uuid?.let(Config.uuidReplacements::get)
+        ?: ItemController.id(stack)?.let(Config.replacements::get)
+
     fun parseSkin(input: String): String? {
         if (playerName.matches(input)) return input
 
@@ -43,14 +46,25 @@ object UuidItemController {
     }
 
     fun armorColorBlocker(sbid: String, stack: ItemStack): String? {
-        if (! ItemController.effectiveStack(sbid, stack).`is`(ItemTags.CAULDRON_CAN_REMOVE_DYE)) return "Item is not dyeable"
+        if (! ItemController.effectiveStack(stack).`is`(ItemTags.CAULDRON_CAN_REMOVE_DYE)) return "Item is not dyeable"
         return null
     }
 
     fun skullBlocker(sbid: String, stack: ItemStack): String? {
-        val effective = ItemController.effectiveStack(sbid, stack)
+        val effective = ItemController.effectiveStack(stack)
         if (! effective.`is`(Items.PLAYER_HEAD) && effective.skyblockId !in PackDisabler.idToSkullProfile) return "Item is not a head"
         return null
+    }
+
+    fun setReplacement(uuid: String, sbid: String, vanillaId: String): Boolean {
+        Config.uuidReplacements[uuid] = ItemController.parseReplacement(vanillaId) ?: return false
+        sync(uuid, sbid)
+        return true
+    }
+
+    fun resetReplacement(uuid: String) {
+        Config.uuidReplacements.remove(uuid)
+        sync(uuid, Config.uuidItems[uuid])
     }
 
     fun setArmorColor(uuid: String, sbid: String, rgb: Int) {
@@ -75,12 +89,13 @@ object UuidItemController {
     }
 
     fun sync(uuid: String, sbid: String?) {
-        val configured = uuid in Config.armorColors || uuid in Config.skullTextures
+        val configured = uuid in Config.uuidReplacements || uuid in Config.armorColors || uuid in Config.skullTextures
         if (configured && sbid != null && Config.uuidItems[uuid] != sbid) Config.uuidItems[uuid] = sbid
         if (! configured && uuid in Config.uuidItems) Config.uuidItems.remove(uuid)
     }
 
     fun reset(uuid: String) {
+        Config.uuidReplacements.remove(uuid)
         Config.armorColors.remove(uuid)
         Config.skullTextures.remove(uuid)
         Config.uuidItems.remove(uuid)

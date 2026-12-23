@@ -27,6 +27,7 @@ class ItemEditorScreen(
     private val previewArea = SpacerElement(32, 32)
     private val swatch = SpacerElement(20, 20)
     private val uuid = stack.uuid
+    private var globalReplacement = uuid == null || (uuid !in Config.uuidReplacements && sbid in Config.replacements)
     private var globalSkin = uuid == null || (uuid !in Config.skullTextures && sbid in Config.globalSkullTextures)
     private lateinit var layout: HeaderAndFooterLayout
 
@@ -39,6 +40,7 @@ class ItemEditorScreen(
             addChild(previewArea)
             addChild(SpacerElement(0, 4))
             addChild(whitelistRow())
+            addChild(replacementScopeRow())
             addChild(replacementRow())
             addChild(glintRow())
             addChild(armorColorRow())
@@ -73,23 +75,44 @@ class ItemEditorScreen(
 
     private fun whitelistRow() = CycleButton.onOffBuilder(sbid in Config.whitelist).create(0, 0, 310, 20, Component.literal("Hypixel Texture")) { _, enabled ->
         ItemController.setWhitelisted(sbid, enabled)
-    }.apply { blockedBy(if (sbid in Config.replacements) "Ignored while a replacement is set" else null) }
+    }.apply { blockedBy(if (UuidItemController.replacement(preview) != null) "Ignored while a replacement is set" else null) }
+
+    private fun replacementScopeRow() = CycleButton.builder(
+        { global: Boolean -> Component.literal(if (global) "Every $sbid" else "This Item") },
+        globalReplacement
+    ).withValues(listOf(false, true)).create(0, 0, 310, 20, Component.literal("Apply For")) { _, global ->
+        globalReplacement = global
+        rebuildWidgets()
+    }.apply {
+        setTooltip(Tooltip.create(Component.literal("A vanilla item set on this item takes priority over the one set for every $sbid")))
+        blockedBy(if (uuid == null) "Hold this item and click Edit Held Item to give only it a vanilla item" else null)
+    }
 
     private fun replacementRow() = LinearLayout.horizontal().spacing(4).apply {
-        val replacement = Config.replacements[sbid]?.removePrefix("minecraft:") ?: "None"
-        addChild(Button.builder(Component.literal("Vanilla item: $replacement")) {
+        val current = if (globalReplacement) Config.replacements[sbid] else uuid?.let(Config.uuidReplacements::get)
+        addChild(Button.builder(Component.literal("Vanilla item: ${current?.removePrefix("minecraft:") ?: "None"}")) {
             setScreen(VanillaItemPickerScreen(this@ItemEditorScreen) {
-                ItemController.setReplacement(sbid, it)
+                setReplacement(it)
                 rebuildWidgets()
             })
         }.width(230).build())
 
         addChild(Button.builder(Component.literal("Clear")) {
-            ItemController.clearReplacement(sbid)
+            clearReplacement()
             rebuildWidgets()
         }.width(76).build()).apply {
-            active = sbid in Config.replacements
+            active = current != null
         }
+    }
+
+    private fun setReplacement(vanillaId: String) {
+        if (globalReplacement) ItemController.setReplacement(sbid, vanillaId)
+        else uuid?.let { UuidItemController.setReplacement(it, sbid, vanillaId) }
+    }
+
+    private fun clearReplacement() {
+        if (globalReplacement) ItemController.clearReplacement(sbid)
+        else uuid?.let(UuidItemController::resetReplacement)
     }
 
     private fun glintRow() = CycleButton.builder(

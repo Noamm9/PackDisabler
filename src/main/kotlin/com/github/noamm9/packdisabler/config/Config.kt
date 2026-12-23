@@ -20,6 +20,7 @@ object Config {
     var newTextColors by BooleanSetting("newTextColors")
     val whitelist by ListSetting("whitelist")
     val replacements by MapSetting("replacements")
+    val uuidReplacements by MapSetting("uuidReplacements")
     val replacementGlints by MapSetting("replacementGlints")
     val armorColors by MapSetting("armorColors")
     val skullTextures by MapSetting("skullTextures")
